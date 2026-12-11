@@ -1,0 +1,122 @@
+{
+  "battery": {
+    "power_mw": 1.0,
+    "energy_mwh": 2.0,
+    "round_trip": 0.88,
+    "cycles_per_day": 1.5
+  },
+  "period": [
+    "2026-01-01",
+    "2026-12-10"
+  ],
+  "days": 344,
+  "annual_eur_per_mw": {
+    "day_ahead": 108455.0,
+    "fcr": 155822.0,
+    "afrr": 200843.0,
+    "best_daily": 204899.0,
+    "day_ahead_forecast": 98854.0
+  },
+  "forecast_capture": {
+    "period": [
+      "2026-06-17",
+      "2026-12-12"
+    ],
+    "days": 177,
+    "perfect_eur": 54763.59360451691,
+    "forecast_eur": 49915.848233204946,
+    "capture": 0.9114786840629808
+  },
+  "community_factor": 0.125,
+  "monthly_eur_per_mw": [
+    {
+      "month": "2026-01",
+      "day_ahead": 3948.0,
+      "fcr": 7292.0,
+      "afrr": 9048.0,
+      "best_daily": 9398.0
+    },
+    {
+      "month": "2026-02",
+      "day_ahead": 3184.0,
+      "fcr": 5777.0,
+      "afrr": 7076.0,
+      "best_daily": 7168.0
+    },
+    {
+      "month": "2026-03",
+      "day_ahead": 10283.0,
+      "fcr": 12359.0,
+      "afrr": 16416.0,
+      "best_daily": 16634.0
+    },
+    {
+      "month": "2026-04",
+      "day_ahead": 10791.0,
+      "fcr": 16522.0,
+      "afrr": 22767.0,
+      "best_daily": 22781.0
+    },
+    {
+      "month": "2026-05",
+      "day_ahead": 10757.0,
+      "fcr": 17268.0,
+      "afrr": 24310.0,
+      "best_daily": 24551.0
+    },
+    {
+      "month": "2026-06",
+      "day_ahead": 11383.0,
+      "fcr": 17379.0,
+      "afrr": 24165.0,
+      "best_daily": 24165.0
+    },
+    {
+      "month": "2026-07",
+      "day_ahead": 9350.0,
+      "fcr": 16446.0,
+      "afrr": 21466.0,
+      "best_daily": 21517.0
+    },
+    {
+      "month": "2026-08",
+      "day_ahead": 10016.0,
+      "fcr": 15971.0,
+      "afrr": 19523.0,
+      "best_daily": 19618.0
+    },
+    {
+      "month": "2026-09",
+      "day_ahead": 13061.0,
+      "fcr": 16218.0,
+      "afrr": 20003.0,
+      "best_daily": 20284.0
+    },
+    {
+      "month": "2026-10",
+      "day_ahead": 8963.0,
+      "fcr": 11970.0,
+      "afrr": 12900.0,
+      "best_daily": 13322.0
+    },
+    {
+      "month": "2026-11",
+      "day_ahead": 6356.0,
+      "fcr": 6863.0,
+      "afrr": 6692.0,
+      "best_daily": 7908.0
+    },
+    {
+      "month": "2026-12",
+      "day_ahead": 4123.0,
+      "fcr": 2792.0,
+      "afrr": 4922.0,
+      "best_daily": 5766.0
+    }
+  ],
+  "best_daily_share": {
+    "afrr": 0.799,
+    "fcr": 0.145,
+    "day_ahead": 0.055
+  }
+}

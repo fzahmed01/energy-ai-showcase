@@ -1,3 +1,4 @@
 __pycache__/
 02-german-price-forecast/data/*
 !02-german-price-forecast/data/raw.csv
+03-german-market-map/data/balancing_raw/
