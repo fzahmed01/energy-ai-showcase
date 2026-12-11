@@ -7,7 +7,7 @@ Each project asks one question that matters for energy communities, flexibility 
 | # | Project | Question | Headline |
 |:-:|:--|:--|:--|
 | 01 | [Community battery flexibility](01-community-battery-flexibility/) | Does running home batteries together beat running them alone? | Shared operation cuts the community's grid peak by 40% |
-| 02 | [EU funding radar](02-eu-funding-radar/) | Which Horizon Europe energy topics are still worth chasing? | 54 of 95 Cluster 5 topics are still live; 3 fit energy communities, flexibility and AI strongly |
+| 02 | [German day-ahead price forecast](02-german-price-forecast/) | Can open data and a small ML model forecast tomorrow's German power price? | 16% lower error than "same hour yesterday" over a six-month backtest; residual load is the main driver |
 
 **Coming next:** AI tools for Horizon Europe proposal writing.
 
