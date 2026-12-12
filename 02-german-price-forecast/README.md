@@ -18,13 +18,7 @@ The hardest week was the windless start of December 2026. Forecast wind output f
 
 The model beats the best naive rule in six of the seven months. In August, with calm, sunny and repetitive days, "same as yesterday" is as good as it gets. The gain is largest when the weather changes from one day to the next: around 40% in December.
 
-![Error by hour of day](error_by_hour.png)
-
 The 80% uncertainty band covers **71%** of hours, not 80%. It is recalibrated every day from the model's errors over the previous 30 days, so it lags when the market turns more volatile than the month before, as it did going into winter. That is stated openly rather than tuned away.
-
-## The dashboard
-
-`dashboard.html` is a single self-contained page that opens in any browser. It shows the latest day's forecast with its band, the last 14 days of the backtest, the month-by-month error, the drivers and price against residual load. Run both scripts again and the page updates.
 
 ## Why this matters
 
@@ -46,7 +40,7 @@ Run it yourself:
 ```bash
 pip install pandas numpy scikit-learn matplotlib requests holidays
 python fetch_data.py   # about 2 minutes; the API rate-limits bursts
-python forecast.py     # backtest, charts and dashboard.html
+python forecast.py     # backtest, results.csv and the chart
 ```
 
 This is a research demo, not trading advice.

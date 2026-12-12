@@ -4,8 +4,6 @@
 
 **Short answer:** few directly, and the money sits behind an aggregator. Of 19 markets across six levels, a 250 kWh / 125 kW community battery can join only **3** on its own: energy sharing, shared building supply and a dynamic tariff. The best-paying ones, the balancing reserves, are open only through an aggregator's pool, because their minimum bid is 1 MW. On 2026 data, a battery earns most by selling **aFRR capacity: about 200,000 € per MW per year**, almost twice what day-ahead trading brings. Scaled to the community battery, that is about 25,000 € a year before the aggregator's share.
 
-`market_map.html` is the interactive page: the full map, the revenue check and a tracker of new decisions, in one file that opens in any browser.
-
 ## The map: six levels, 19 markets
 
 | Level | Markets | What a community battery can do |
@@ -25,8 +23,6 @@
 | Emerging (pilots, rules being designed) | 4 |
 | Not open | 3 |
 
-Each card on the page lists the operator, timing, minimum size, pricing and a source link. The map is in `markets.json`, so it can be corrected or extended without touching code.
-
 ## What a battery could earn (2026)
 
 ![Revenue by market](revenue_stack.png)
@@ -45,14 +41,8 @@ Three findings:
 
 - **Balancing pays most, but it is fading.** FCR and aFRR prices peaked from April to September and fell sharply in autumn, as more large batteries came online. In November and December, day-ahead arbitrage earned about as much as balancing.
 
-![Monthly revenue by market](revenue_monthly.png)
-
 - **The project 02 forecast captures 91% of the perfect-foresight profit.** Over June to December, scheduling a battery on the forecast earned 91% of what perfect knowledge of prices would have. Getting the daily price shape right matters more than getting each hour exactly right.
 - **Size is the barrier, not technology.** Every high-value market needs 1 MW and TSO prequalification. For energy communities, the real design choice is which aggregator to work with and on what terms. That is a natural topic for Horizon Europe and LIFE Clean Energy Transition projects.
-
-## The tracker
-
-`tracker.py` reads the public RSS feeds of the Bundesnetzagentur and SMARD, keeps items about electricity markets and tags each by level, using German keywords. Each run adds new items to `tracker.json`, so running it weekly builds a history. With `--summarise`, Claude writes a one-sentence English summary of each new item and checks the tags. That step is optional and needs your own Anthropic credentials. Every item links to its source.
 
 ## How it works
 
@@ -66,9 +56,7 @@ Three findings:
 Run it yourself:
 
 ```bash
-pip install pandas numpy scipy matplotlib requests openpyxl feedparser
+pip install pandas numpy scipy matplotlib requests openpyxl
 python fetch_data.py      # about 10 minutes the first time: one file per day and product, then cached
-python revenue_stack.py   # revenue.json and the two charts
-python tracker.py         # add --summarise for English summaries (pip install anthropic pydantic; then ant auth login, or set ANTHROPIC_API_KEY)
-python build_page.py      # market_map.html
+python revenue_stack.py   # revenue.json and the chart
 ```

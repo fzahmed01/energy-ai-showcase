@@ -9,7 +9,7 @@ Each grid is run without control, then with flexibility options alone and combin
   - a community battery at the transformer (125 kW / 250 kWh, as in project 03) shaving peaks
   - a 60% feed-in cap on rooftop solar (the rule for new small PV without a smart meter since 2025)
 
-Writes results/summary.json, results/hourly_<case>.csv and charts. Uses all CPU cores.
+Writes results.json and congestion_hours.png. Takes about 3 minutes on a laptop.
 """
 import json
 import os
@@ -22,7 +22,6 @@ import pandas as pd
 
 warnings.filterwarnings("ignore")
 HERE = Path(__file__).parent
-OUT = HERE / "results"
 STEP = 4                       # SimBench is 15-minute; average to hourly for speed
 DIM_KW = 4.2                   # §14a: the grid operator must leave at least 4.2 kW per device
 BATTERY_KW, BATTERY_KWH, BATTERY_EFF = 125.0, 250.0, 0.92 ** 0.5
@@ -199,7 +198,6 @@ def congested_hours(h):
 
 
 def run_case(grid, case):
-    import pandapower  # noqa: F401  (import inside the worker process)
     cfg = GRIDS[grid]
     year = case.split("_")[0]
     net, p = load_grid(cfg["today"] if year == "today" else cfg["future"])
@@ -234,7 +232,6 @@ def run_case(grid, case):
         info["battery_needed_kwh"] = float(excess[: len(excess) // 24 * 24].reshape(-1, 24).sum(axis=1).max() * 1000 / BATTERY_EFF)
         info["pv_profile_max_share"] = float((p[("sgen", "p_mw")].max() / net.sgen.p_mw[p[("sgen", "p_mw")].columns]).max()) if len(net.sgen) else None
     h, line_max = power_flows(net, p)
-    h.to_csv(OUT / f"hourly_{grid}_{case}.csv", index=False)
     over = line_max > 100
     info.update({
         "trafo_kva": sn * 1000,
@@ -258,12 +255,51 @@ def run_case(grid, case):
     return info
 
 
+LABEL = {"today": "Today", "2034": "2034, no control", "2040": "2040, no control",
+         "dim14a": "+ §14a dimming", "smart_ev": "+ smart EV charging", "battery": "+ community battery",
+         "feed_cap": "+ 60% solar feed-in cap", "all": "+ all options together"}
+COLOR = {"today": "#9aa1a9", "none": "#1b1f24", "dim14a": "#8a4fbf", "smart_ev": "#1a7f4b",
+         "battery": "#2b6a99", "feed_cap": "#d9a40e", "all": "#d95f0e"}
+
+
+def label(case):
+    if "_" in case:
+        return LABEL[case.split("_", 1)[1]]
+    return LABEL[case]
+
+
+def color(case):
+    if case == "today":
+        return COLOR["today"]
+    return COLOR[case.split("_", 1)[1]] if "_" in case else COLOR["none"]
+
+
+def chart(summary):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.2))
+    for ax, grid, title in zip(axes, ["suburb", "village"], ["Suburb: heat pumps and EVs", "Village: rooftop solar"]):
+        rows = [r for r in summary if r["grid"] == grid]
+        y = np.arange(len(rows))[::-1]
+        ax.barh(y, [r["congested_hours"] for r in rows], color=[color(r["case"]) for r in rows])
+        for yi, r in zip(y, rows):
+            ax.text(r["congested_hours"] + 5, yi, f"{r['congested_hours']:,}", va="center", fontsize=9)
+        ax.set_yticks(y, [label(r["case"]) for r in rows])
+        ax.set_xlabel("Hours a year with an overload or voltage problem")
+        ax.set_title(title, loc="left")
+    fig.tight_layout()
+    fig.savefig(HERE / "congestion_hours.png", dpi=140)
+    plt.close(fig)
+
+
 def main():
-    OUT.mkdir(exist_ok=True)
     jobs = [(g, c) for g, cs in CASES.items() for c in cs]
     with ProcessPoolExecutor(max_workers=min(len(jobs), WORKERS, os.cpu_count() or 4)) as ex:
         results = list(ex.map(run_case, *zip(*jobs)))
-    (OUT / "summary.json").write_text(json.dumps(results, indent=2))
+    (HERE / "results.json").write_text(json.dumps(results, indent=2))
+    chart(results)
 
 
 if __name__ == "__main__":

@@ -21,8 +21,6 @@
 
 What is left after all options: about 45 hours (suburb) to 470 hours (village) of **voltage rise from rooftop solar**. None of these options target it. Inverter reactive-power control or a controllable transformer usually handles that, and neither is modelled here.
 
-![Loading duration curves](duration_curves.png)
-
 ## Why this matters
 
 - **For grid operators:** where flexibility sits matters as much as how much there is. A battery at the substation does not relieve the end of a cable.
@@ -42,6 +40,5 @@ Run it yourself (about 3 minutes on a laptop):
 
 ```bash
 pip install pandapower simbench numba matplotlib
-python grid_study.py      # 14 cases, results/summary.json
-python build_outputs.py   # charts and grid_flexibility.html
+python grid_study.py      # 14 cases: results.json and the chart
 ```

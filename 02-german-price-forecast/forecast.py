@@ -1,7 +1,7 @@
-"""German day-ahead price forecaster: model, walk-forward backtest, charts and dashboard.
+"""German day-ahead price forecaster: model, walk-forward backtest and chart.
 
 Run fetch_data.py first (writes data/raw.csv), then:  python forecast.py
-Outputs: results.csv, metrics.json, backtest_week.png, error_by_hour.png, dashboard.html
+Outputs: results.csv (hourly backtest, also used by project 03) and backtest_week.png
 """
 import json
 from pathlib import Path
@@ -148,30 +148,7 @@ def importance(df, labelled):
     return [{"feature": LABELS[k], "mae_increase": float(v)} for k, v in imp.items()]
 
 
-def next_day(df, labelled, res):
-    """Forecast the first day after the last day with a complete price history."""
-    last_priced = df.price.dropna().index.normalize().max()
-    target = last_priced + pd.Timedelta(days=1)
-    day = df[df.index.normalize() == target]
-    if len(day) < 23 or day.load_fc.isna().all():
-        # Fundamentals for D+1 are not out yet (the auction for tomorrow has already cleared).
-        # Show the latest auction day instead, forecast blind: trained only on data before it.
-        target = last_priced
-        day = df[df.index.normalize() == target]
-    day = day.copy()
-    train = labelled[labelled.index < target]
-    pred = Model(train).predict(day)
-    # same daily recalibration as the backtest: band from the last 30 days of out-of-sample errors
-    past = res[(res.index < target) & (res.index >= target - pd.Timedelta(days=30))]
-    q = (past.price - past.forecast).groupby(past.index.hour // 6).quantile([0.1, 0.9]).unstack()
-    qq = q.reindex(pred.index.hour // 6).values
-    pred["p10"], pred["p90"] = pred.forecast + qq[:, 0], pred.forecast + qq[:, 1]
-    pred["actual"] = day.price
-    pred["residual_load"] = day.residual_load
-    return target, pred
-
-
-def charts(res, m):
+def charts(res):
     plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
     # biggest-spread week in the backtest
     wk = res.price.resample("7D").agg(lambda s: s.max() - s.min()).idxmax()
@@ -187,21 +164,6 @@ def charts(res, m):
     fig.savefig(HERE / "backtest_week.png", dpi=140)
     plt.close(fig)
 
-    h = pd.DataFrame(m["by_hour"])
-    fig, ax = plt.subplots(figsize=(10, 3.6))
-    ax.plot(h.hour, h.naive, color="#999", lw=2, label="Naive: same hour yesterday")
-    ax.plot(h.hour, h.model, color="#d95f0e", lw=2, label="Model")
-    ax.set_xlabel("Hour of day (local time)")
-    ax.set_ylabel("MAE, EUR/MWh")
-    ax.set_title("Where the model beats the naive forecast")
-    ax.legend(frameon=False)
-    fig.tight_layout()
-    fig.savefig(HERE / "error_by_hour.png", dpi=140)
-    plt.close(fig)
-
-
-def iso(ix):
-    return [t.isoformat() for t in ix]
 
 
 def main():
@@ -209,33 +171,11 @@ def main():
     res, labelled = backtest(df)
     m = metrics(res)
     imp = importance(df, labelled)
-    nd = next_day(df, labelled, res)
     res.round(2).to_csv(HERE / "results.csv", index_label="time_local")
-    charts(res, m)
+    charts(res)
 
-    recent = res[res.index >= res.index.max() - pd.Timedelta(days=14)]
-    payload = {
-        "generated": pd.Timestamp.now(tz=TZ).strftime("%Y-%m-%d %H:%M"),
-        "metrics": m, "importance": imp,
-        "recent": {"t": iso(recent.index), "actual": recent.price.round(1).tolist(),
-                   "forecast": recent.forecast.round(1).tolist(), "p10": recent.p10.round(1).tolist(),
-                   "p90": recent.p90.round(1).tolist()},
-        "scatter": {"resload": (res.index.to_series().map(df.residual_load) / 1000).round(1).tolist(),
-                    "price": res.price.round(1).tolist()},
-        "next": None,
-    }
-    if nd:
-        target, p = nd
-        payload["next"] = {"date": str(target.date()), "t": iso(p.index), "forecast": p.forecast.round(1).tolist(),
-                           "p10": p.p10.round(1).tolist(), "p90": p.p90.round(1).tolist(),
-                           "actual": [None if pd.isna(x) else round(float(x), 1) for x in p.actual],
-                           "residual_gw": (p.residual_load / 1000).round(1).tolist()}
-    (HERE / "metrics.json").write_text(json.dumps({k: payload[k] for k in ("generated", "metrics", "importance")}, indent=2))
-    html = (HERE / "dashboard_template.html").read_text(encoding="utf-8")
-    (HERE / "dashboard.html").write_text(html.replace("__DATA__", json.dumps(payload)), encoding="utf-8")
     print(json.dumps({k: v for k, v in m.items() if k not in ("by_hour", "by_month")}, indent=2))
     print("top drivers:", imp[:5])
-    print("next day:", None if not nd else nd[0].date())
 
 
 if __name__ == "__main__":

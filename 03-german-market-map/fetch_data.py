@@ -6,7 +6,6 @@
 Writes data/prices.csv (15-minute) and data/balancing.csv (one row per 4-hour product).
 Files are cached, so a rerun only fetches what is missing.
 """
-import io
 import time
 from pathlib import Path
 

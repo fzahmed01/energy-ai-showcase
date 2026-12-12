@@ -7,7 +7,7 @@ Compares the revenue of a 1 MW / 2 MWh battery, per year, in five uses:
   - aFRR capacity, positive and negative (automatic frequency restoration reserve)
 and a 'switch daily' case that picks the best market each day.
 
-Run fetch_data.py first. Writes revenue.json and two charts.
+Run fetch_data.py first. Writes revenue.json and revenue_stack.png.
 """
 import json
 from pathlib import Path
@@ -146,16 +146,6 @@ def charts(r):
     fig.savefig(HERE / "revenue_stack.png", dpi=140)
     plt.close(fig)
 
-    m = pd.DataFrame(r["monthly_eur_per_mw"]).set_index("month")
-    fig, ax = plt.subplots(figsize=(9, 3.4))
-    for k, c in [("day_ahead", "#7a7a7a"), ("fcr", "#9ecae1"), ("afrr", "#2b6a99")]:
-        ax.plot(m.index, m[k] / 1000, marker="o", color=c, lw=2, label=LABELS[k])
-    ax.set_ylabel("Thousand EUR per MW")
-    ax.set_title("Monthly revenue by market")
-    ax.legend(frameon=False)
-    fig.tight_layout()
-    fig.savefig(HERE / "revenue_monthly.png", dpi=140)
-    plt.close(fig)
 
 
 if __name__ == "__main__":
