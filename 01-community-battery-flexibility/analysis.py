@@ -1,8 +1,10 @@
 """
 Community battery flexibility: individual vs. shared operation.
 
-Seventeen homes with rooftop PV and a 6.4 kWh home battery each
-(CityLearn Challenge 2022 dataset, one year at hourly resolution).
+Seventeen German homes with 5 kWp rooftop PV and a 6.4 kWh / 5 kW home battery each.
+Household and solar profiles come from SimBench (German reference grid 1-LV-semiurb4),
+prices are a dynamic household tariff built on the 2025 German day-ahead price.
+One year at hourly resolution.
 We compare three ways of running the same hardware:
 
   A. PV only           - no batteries used
@@ -10,9 +12,8 @@ We compare three ways of running the same hardware:
   C. Community         - the 17 batteries act as one shared pool, coordinated
                           to shave the community's grid peak each day
 
-Run:  python analysis.py   (needs pandas, numpy, matplotlib)
+Run:  python analysis.py   (needs pandas, numpy, matplotlib, simbench)
 """
-import json
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -20,22 +21,34 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).parent
-DATA = HERE / "data"
-EFF = 0.9  # round-trip efficiency from the dataset schema, applied on charge
+PRICES = HERE.parent / "02-german-price-forecast" / "data" / "raw.csv"
+EFF = 0.9           # round-trip efficiency, applied on charge
+HOMES = 17
+PV_KWP = 5.0
+BATTERY = (6.4, 5.0)  # kWh, kW
+SURCHARGE = 0.20    # €/kWh of grid fees, levies and VAT on top of the day-ahead price
+HOURS = 8760
+
+
+def hourly(x):
+    """SimBench gives 15-minute values for a leap year: average to hours, keep 8,760."""
+    x = np.asarray(x, dtype=float)
+    return x[: len(x) // 4 * 4].reshape(-1, 4).mean(axis=1)[:HOURS]
 
 
 def load_community():
-    schema = json.loads((DATA / "schema.json").read_text())
-    loads, pv, batteries = [], [], []
-    for name, b in schema["buildings"].items():
-        df = pd.read_csv(DATA / b["energy_simulation"])
-        loads.append(df["Equipment Electric Power [kWh]"].to_numpy())
-        pv.append(df["Solar Generation [W/kW]"].to_numpy() * b["pv"]["attributes"]["nominal_power"] / 1000)
-        a = b["electrical_storage"]["attributes"]
-        batteries.append((a["capacity"], a["nominal_power"]))
-    price = pd.read_csv(DATA / "pricing.csv").iloc[:, 0].to_numpy()
-    carbon = pd.read_csv(DATA / "carbon_intensity.csv").iloc[:, 0].to_numpy()
-    return np.array(loads), np.array(pv), batteries, price, carbon
+    import simbench as sb
+    net = sb.get_simbench_net("1-LV-semiurb4--0-sw")
+    prof = sb.get_absolute_values(net, profiles_instead_of_study_cases=True)
+    homes = net.load.index[net.load.profile.str.startswith("H0")][:HOMES]
+    loads = np.array([hourly(prof[("load", "p_mw")][i]) * 1000 for i in homes])   # kW
+    pv_shape = hourly(net.profiles["renewables"]["PV5"])                           # kW per kWp
+    pv = np.tile(pv_shape * PV_KWP, (HOMES, 1))
+    batteries = [BATTERY] * HOMES
+    d = pd.read_csv(PRICES, parse_dates=["time_utc"])
+    d = d[d.time_utc.dt.tz_convert("Europe/Berlin").dt.year == 2025]
+    price = d.price.to_numpy()[:HOURS] / 1000 + SURCHARGE                          # €/kWh
+    return loads, pv, batteries, price
 
 
 def step(soc, net, cap, power, limit=0.0, grid_charge=False):
@@ -87,36 +100,35 @@ def community(loads, pv, batteries):
     return grid
 
 
-def metrics(grid, price, carbon):
+def metrics(grid, price):
     imp = np.clip(grid, 0, None)
     return {
         "Grid peak (kW)": imp.max(),
         "Grid import (MWh/yr)": imp.sum() / 1000,
         "Export to grid (MWh/yr)": -np.clip(grid, None, 0).sum() / 1000,
-        "Electricity cost ($/yr)": (imp * price).sum(),
-        "Emissions (t CO2/yr)": (imp * carbon).sum() / 1000,
+        "Electricity cost (€/yr)": (imp * price).sum(),
     }
 
 
 def main():
-    loads, pv, batteries, price, carbon = load_community()
+    loads, pv, batteries, price = load_community()
     scenarios = {
         "A. PV only": (loads - pv).sum(axis=0),
         "B. Individual batteries": individual(loads, pv, batteries),
         "C. Community-shared batteries": community(loads, pv, batteries),
     }
-    table = pd.DataFrame({k: metrics(g, price, carbon) for k, g in scenarios.items()}).T
-    print(table.round(1).to_markdown())
+    table = pd.DataFrame({k: metrics(g, price) for k, g in scenarios.items()}).T
+    print(table.round(1).to_string())
     table.round(2).to_csv(HERE / "results.csv")
 
     # Chart 1: headline comparison
     fig, axes = plt.subplots(1, 3, figsize=(11, 3.6))
     colors = ["#9aa5b1", "#3b82c4", "#1f9d6b"]
-    for ax, col in zip(axes, ["Grid peak (kW)", "Grid import (MWh/yr)", "Electricity cost ($/yr)"]):
+    for ax, col in zip(axes, ["Grid peak (kW)", "Grid import (MWh/yr)", "Electricity cost (€/yr)"]):
         ax.bar(["PV only", "Individual", "Community"], table[col], color=colors)
         ax.set_title(col, fontsize=10)
         ax.spines[["top", "right"]].set_visible(False)
-    fig.suptitle("Same 17 batteries, three ways to run them", fontweight="bold")
+    fig.suptitle("Same 17 home batteries in a German suburb, three ways to run them", fontweight="bold")
     fig.tight_layout()
     fig.savefig(HERE / "comparison.png", dpi=150)
 

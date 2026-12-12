@@ -2,15 +2,16 @@
 
 Small, practical data and AI projects for the clean energy transition, by [Fayaz Ahmed](https://fzahmed01.github.io), an EU Research & Innovation funding consultant and energy engineer.
 
-Each project asks one question that matters for energy communities, flexibility or EU-funded innovation. It answers the question with open data and explains the result in plain language.
+Every project looks at one side of the same question: **how can flexibility make the German energy transition cheaper?** Each one answers a single question with open German data and explains the result in plain language.
 
-| # | Project | Question | Headline |
-|:-:|:--|:--|:--|
-| 01 | [Community battery flexibility](01-community-battery-flexibility/) | Does running home batteries together beat running them alone? | Shared operation cuts the community's grid peak by 40% |
-| 02 | [German day-ahead price forecast](02-german-price-forecast/) | Can open data and a small ML model forecast tomorrow's German power price? | 16% lower error than "same hour yesterday" over a six-month backtest; residual load is the main driver |
-| 03 | [German electricity market map](03-german-market-map/) | Which German electricity markets can a community battery reach, and what are they worth? | Only 3 of 19 markets are open directly; aFRR balancing pays most, about 200k € per MW in 2026, but only through an aggregator |
-| 04 | [Flexibility instead of grid reinforcement?](04-grid-flexibility/) | Can flexibility replace reinforcement in German low-voltage grids? | Smart EV charging removes all overloads in a 2040 suburb; a solar-heavy village still needs a bigger transformer |
+| # | Project | Flexibility from | Question | Headline |
+|:-:|:--|:--|:--|:--|
+| 01 | [Community battery flexibility](01-community-battery-flexibility/) | Home batteries | Does running home batteries together beat running them alone? | Shared operation cuts a German suburb's grid peak by 54%; batteries run alone don't cut it at all |
+| 02 | [German day-ahead price forecast](02-german-price-forecast/) | The price signal | Can open data and a small ML model forecast tomorrow's German power price? | 16% lower error than "same hour yesterday"; residual load is the main driver |
+| 03 | [German electricity market map](03-german-market-map/) | Markets | Which German markets can a community battery reach, and what are they worth? | Only 3 of 19 markets are open directly; aFRR balancing pays most, about 200k € per MW in 2026, but only through an aggregator |
+| 04 | [Flexibility instead of grid reinforcement?](04-grid-flexibility/) | Heat pumps, EVs, solar | Can flexibility replace reinforcement in German low-voltage grids? | Smart EV charging removes all overloads in a 2040 suburb; a solar-heavy village still needs a bigger transformer |
+| 05 | [Data centre flexibility](05-data-centre-flexibility/) | Data centres | What does a German data centre gain by moving part of its computing in time? | Shifting 20% of daily computing to cheap hours saves a 10 MW site 9% (about 670k € a year) and makes its power greener |
 
-**Coming next:** AI tools for Horizon Europe proposal writing.
+**How they connect:** 02 forecasts the price signal that flexible assets follow. 01, 04 and 05 show what homes, grids and data centres gain by following it, and 03 shows where that flexibility can be sold.
 
 Get in touch via [LinkedIn](https://www.linkedin.com/in/fzahmed01) or [my website](https://fzahmed01.github.io).

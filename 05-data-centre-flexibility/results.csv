@@ -1,0 +1,10 @@
+case,share,cost_eur,avg_price,green_share,by,saving_eur,saving_pct
+"Flat, no flexibility",0.0,7824582.9,89.322,0.433,,0.0,0.0
+Shift 10% to cheapest hours,0.1,7412181.085,84.614,0.455,price,412401.815,5.271
+Shift 10% to greenest hours,0.1,7442965.748,84.965,0.458,green,381617.152,4.877
+Shift 20% to cheapest hours,0.2,7150180.89,81.623,0.468,price,674402.01,8.619
+Shift 20% to greenest hours,0.2,7217464.355,82.391,0.473,green,607118.545,7.759
+Shift 30% to cheapest hours,0.3,6986751.525,79.757,0.474,price,837831.375,10.708
+Shift 30% to greenest hours,0.3,7102201.965,81.075,0.482,green,722380.935,9.232
+Shift 40% to cheapest hours,0.4,6861334.27,78.326,0.478,price,963248.63,12.311
+Shift 40% to greenest hours,0.4,7029495.98,80.245,0.488,green,795086.92,10.161
