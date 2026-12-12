@@ -1,6 +1,6 @@
-# Energy AI showcase
+# Energy flexibility in Germany
 
-Small, practical data and AI projects for the clean energy transition, by [Fayaz Ahmed](https://fzahmed01.github.io), an EU Research & Innovation funding consultant and energy engineer.
+Small, practical open-data projects on energy flexibility in Germany, by [Fayaz Ahmed](https://fzahmed01.github.io), an EU Research & Innovation funding consultant and energy engineer.
 
 Every project looks at one side of the same question: **how can flexibility make the German energy transition cheaper?** Each one answers a single question with open German data and explains the result in plain language.
 
