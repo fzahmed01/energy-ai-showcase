@@ -1,0 +1,9 @@
+technology,investment_eur_per_kw,fom_pct_per_year,lifetime_years,vom_eur_per_mwh,efficiency
+solar,683.1462,1.9495,40.0,0.0134,
+onshore wind,1383.3059,1.2167,30.0,1.8033,
+offshore wind,3506.991,2.3185,30.0,0.0267,
+"gas, combined cycle",1108.7166,3.3494,25.0,5.6104,0.58
+"gas, open cycle",581.3949,1.7795,25.0,6.0111,0.41
+battery inverter,213.9279,0.3375,10.0,0.0,0.96
+battery storage,189.861,0.0,25.0,0.0,
+gas fuel,,,,28.4158,
