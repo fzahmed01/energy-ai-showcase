@@ -1,0 +1,10 @@
+case,option2,option3,extra,extra_per_neighbour_flat,grid_ct,price_low,price_high,supplier_markup_limit
+Main case,855.27,2341.93,1486.66,61.94,10.85,8.7,20.63,3.13
+Cheaper supplier (27 ct),491.71,1420.0,928.29,38.68,10.85,8.7,16.15,1.95
+Electricity tax charged on shared power,855.27,2037.88,1182.61,49.28,13.29,8.7,18.19,2.49
+Left-over power also gets the market premium,855.27,2587.33,1732.06,72.17,10.85,6.73,20.63,3.64
+Only 1 neighbouring building,855.27,1193.2,337.93,42.24,10.85,14.3,20.63,2.3
+"Grid fee 9 ct (about the German average), same retail price",855.27,1567.72,712.45,29.69,17.06,8.7,14.42,1.5
+"Flats use 2,000 kWh",530.51,1820.09,1289.59,53.73,10.85,9.37,20.63,3.53
+"Flats use 3,000 kWh",1156.1,2773.73,1617.63,67.4,10.85,8.27,20.63,2.75
+All flats use power at the same average times,848.94,2339.13,1490.19,62.09,10.85,8.7,20.63,3.14

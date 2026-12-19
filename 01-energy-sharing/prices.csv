@@ -1,0 +1,11 @@
+item,ct_per_kwh,vat,source
+retail price,31.48,included,"RheinEnergie basic supply in Cologne from 1 Jan 2026 (press release)"
+grid fee,3.78,excluded,"RheinNetz 2026 price sheet 1, low voltage"
+levies,2.946,excluded,"KWKG 0.446 + offshore 0.941 + special grid use 1.559 (2026)"
+concession fee,2.39,excluded,"RheinNetz 2026 price sheet 14, Cologne household tariff"
+electricity tax,2.05,excluded,"Not charged in the main case: local solar up to 2 MW (StromStG §9)"
+surplus feed-in up to 10 kWp,7.70,none,"EEG, plants started from Aug 2026"
+surplus feed-in 10 to 40 kWp,6.66,none,"EEG, plants started from Aug 2026"
+full feed-in up to 10 kWp,12.22,none,"EEG, plants started from Aug 2026"
+full feed-in 10 to 40 kWp,10.24,none,"EEG, plants started from Aug 2026"
+solar market value,4.508,none,"Official yearly market value for solar 2025"

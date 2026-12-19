@@ -20,7 +20,7 @@
 ## Why this matters
 
 - **For the system:** flexible demand and batteries do the same job, covering the hours between midday sun and the evening. Neither replaces backup capacity for long calm, dark spells.
-- **For flexible assets:** home batteries ([01](../01-community-battery-flexibility/)), heat pumps and EVs ([04](../04-grid-flexibility/)) and data centres ([05](../05-data-centre-flexibility/)) are where this flexibility would come from.
+- **For flexible assets:** neighbours sharing solar power ([01](../01-energy-sharing/)), heat pumps and EVs ([04](../04-grid-flexibility/)) and data centres ([05](../05-data-centre-flexibility/)) are where this flexibility would come from.
 - **For North Rhine-Westphalia:** the state combines heavy industry, a large population and new data centres, so it has a lot of demand that could become flexible. It is also leaving coal. This model treats Germany as one point, so it can't say what flexibility is worth in NRW itself. Splitting the model into NRW and the rest of Germany would be the next step.
 
 ## How it works

@@ -21,7 +21,7 @@ Shifting to the *greenest* hours instead of the cheapest gives nearly the same r
 ## Why this matters
 
 - **For data centre operators:** the Energy Efficiency Act (EnEfG) requires 100% renewable electricity from 2027. Running flexible workloads when wind and solar are plentiful makes that claim real hour by hour, not just on paper, and saves money at the same time.
-- **For the grid:** a large site that can move load is a flexible resource, just like the batteries, heat pumps and EVs in [project 01](../01-community-battery-flexibility/) and [project 04](../04-grid-flexibility/). It can also sell that flexibility in the markets in [project 03](../03-german-market-map/).
+- **For the grid:** a large site that can move load is a flexible resource, just like the batteries, heat pumps and EVs in [project 04](../04-grid-flexibility/). It can also sell that flexibility in the markets in [project 03](../03-german-market-map/).
 - **For EU projects:** coupling computing with renewables, cooling and waste-heat reuse is the core of projects like HYCOOL-IT.
 
 ## How it works

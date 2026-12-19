@@ -22,7 +22,7 @@ The 80% uncertainty band covers **71%** of hours, not 80%. It is recalibrated ev
 
 ## Why this matters
 
-- **For energy communities and flexible assets:** a battery, heat pump or electrolyser earns its money from the gap between cheap and expensive hours. A day-ahead price forecast is the first input to any schedule. It is also the missing piece in project 01, which assumed a perfect forecast.
+- **For energy communities and flexible assets:** a battery, heat pump or electrolyser earns its money from the gap between cheap and expensive hours. A day-ahead price forecast is the first input to any schedule.
 - **For market design:** the main driver being residual load is the merit order at work. The hours the model gets wrong (Dunkelflaute scarcity, negative prices at sunny noon) are exactly where flexibility, storage and the 2024 EU electricity market reform aim.
 - **For EU-funded projects:** forecasting and flexibility-scheduling tools are common work packages in Horizon Europe Cluster 5 and LIFE Clean Energy Transition calls. A transparent, open-data baseline like this is a useful starting point for one.
 
